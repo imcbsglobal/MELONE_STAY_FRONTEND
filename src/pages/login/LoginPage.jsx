@@ -305,15 +305,6 @@ form > label {
 .success-message { margin-top: 4px; color: #1a4731; font-size: 12px; text-align: center; }
 .demo-error { margin-top: 4px; color: #c0404a; font-size: 12px; text-align: center; }
 
-/* signup link */
-.signup {
-  margin-top: 20px;
-  text-align: center;
-  font-size: 13px;
-  color: #8993a2;
-}
-.signup .text-button { font-weight: 600; }
-
 /* bottom bar */
 .form-bottom {
   position: absolute;
@@ -357,7 +348,7 @@ form > label {
 }
 `
 
-function LoginPage({ onBack, onLogin, onSignup, onLicenseExpired }) {
+function LoginPage({ onBack, onLogin, onLicenseExpired }) {
   return (
     <>
       <style>{loginStyles}</style>
@@ -444,7 +435,7 @@ function LoginPage({ onBack, onLogin, onSignup, onLicenseExpired }) {
               <h1>Welcome back</h1>
               <p className="form-subtitle">Sign in to manage your stays and bookings.</p>
             </div>
-            <LoginForm onLogin={onLogin} onSignup={onSignup} onLicenseExpired={onLicenseExpired} />
+            <LoginForm onLogin={onLogin} onLicenseExpired={onLicenseExpired} />
           </div>
 
           <div className="form-bottom">

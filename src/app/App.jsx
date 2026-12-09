@@ -50,7 +50,6 @@ function App() {
   }
 
   const goLogin   = () => { setLicenseInfo(null); navigate('/login') }
-  const goSignup  = () => navigate('/signup')
   const goLanding = () => navigate('/')
 
   const login = (auth) => {
@@ -136,7 +135,6 @@ function App() {
       <LoginPage
         onBack={goLanding}
         onLogin={memberLogin}
-        onSignup={goSignup}
         onLicenseExpired={handleLicenseExpired}
       />
     )
