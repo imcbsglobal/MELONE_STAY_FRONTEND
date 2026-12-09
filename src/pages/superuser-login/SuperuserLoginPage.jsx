@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import AuthIcon from '../../components/icons/AuthIcon'
 import meloneLogo from '../../assets/melone logo stay white.png'
+import { apiUrl } from '../../lib/api'
 
 const styles = String.raw`
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
@@ -319,7 +320,7 @@ function SuperuserLoginPage({ onLogin }) {
 		setLoading(true)
 
 		try {
-			const response = await fetch('/api/superuser-login/', {
+			const response = await fetch(apiUrl('/api/superuser-login/'), {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(form),

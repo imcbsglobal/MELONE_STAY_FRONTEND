@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { apiUrl } from '../../lib/api'
 
 const styles = String.raw`
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -124,7 +125,7 @@ function ActivityLogPage({ clientId, username, projectName }) {
     setError('')
     try {
       const url = `/api/activity-log/?client_id=${clientId}`
-      const response = await fetch(url, { method: 'GET', headers: { 'Content-Type': 'application/json' } })
+      const response = await fetch(apiUrl(url), { method: 'GET', headers: { 'Content-Type': 'application/json' } })
       if (!response.ok) throw new Error('Failed to fetch activity logs')
       const data = await response.json()
       setLogs(data || [])
@@ -143,7 +144,7 @@ function ActivityLogPage({ clientId, username, projectName }) {
     }
     try {
       const payload = { client_id: clientId, project_name: projectName || 'Melone Stay', username: username, action: formData.action.trim(), description: formData.description.trim() }
-      const response = await fetch('/api/activity-log/create/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const response = await fetch(apiUrl('/api/activity-log/create/'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       if (!response.ok) throw new Error('Failed to create activity log')
       setFormData({ action: '', description: '' })
       setShowModal(false)

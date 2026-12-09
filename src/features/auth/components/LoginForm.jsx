@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AuthIcon from '../../../components/icons/AuthIcon'
+import { apiUrl } from '../../../lib/api'
 
 function LoginForm({ onLogin, onLicenseExpired }) {
   const [showPassword, setShowPassword] = useState(false)
@@ -13,7 +14,7 @@ function LoginForm({ onLogin, onLicenseExpired }) {
     setError('')
     setLoading(true)
     try {
-      const res = await fetch('/api/admin-login/', {
+      const res = await fetch(apiUrl('/api/admin-login/'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

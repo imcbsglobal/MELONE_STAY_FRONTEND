@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import React from 'react'
 import AuthIcon from '../../components/icons/AuthIcon'
 import meloneLogo from '../../assets/melone logo stay white.png'
+import { apiUrl, googleApiUrl, GOOGLE_IDENTITY_SCRIPT_URL } from '../../lib/api'
 
 const signupStyles = String.raw`
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
@@ -767,7 +768,7 @@ function SignupPage({ onSignin }) {
   const fetchCountries = async () => {
     setLoadingCountries(true)
     try {
-      const response = await fetch('/api/countries/')
+      const response = await fetch(apiUrl('/api/countries/'))
       if (!response.ok) throw new Error('Failed to fetch countries')
       const data = await response.json()
       
@@ -925,7 +926,7 @@ function SignupPage({ onSignin }) {
         }
         try {
           const res = await fetch(
-            'https://www.googleapis.com/oauth2/v3/userinfo',
+            googleApiUrl('/oauth2/v3/userinfo'),
             { headers: { Authorization: `Bearer ${tokenResponse.access_token}` } }
           )
           const user = await res.json()
@@ -963,7 +964,7 @@ function SignupPage({ onSignin }) {
     if (existing) { existing.addEventListener('load', doSignIn, { once: true }); return }
     const script = document.createElement('script')
     script.id    = 'google-gsi-script'
-    script.src   = 'https://accounts.google.com/gsi/client'
+    script.src   = GOOGLE_IDENTITY_SCRIPT_URL
     script.async = true
     script.onload = () => { scriptLoadedRef.current = true; doSignIn() }
     script.onerror = () => {
@@ -983,7 +984,7 @@ function SignupPage({ onSignin }) {
       return
     }
     try {
-      const response = await fetch('/api/signup/', {
+      const response = await fetch(apiUrl('/api/signup/'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
