@@ -3,22 +3,29 @@ const GOOGLE_API_BASE_URL = import.meta.env.VITE_GOOGLE_API_BASE_URL?.replace(/\
 
 export const GOOGLE_IDENTITY_SCRIPT_URL = import.meta.env.VITE_GOOGLE_IDENTITY_SCRIPT_URL || ''
 
-function buildUrl(baseUrl, path, variableName) {
-  if (!baseUrl) {
-    throw new Error(`${variableName} is not configured.`)
-  }
+function normalizePath(path) {
   if (typeof path !== 'string') {
-    throw new TypeError('API path must be a string.')
+    throw new TypeError('URL path must be a string.')
   }
-  return new URL(path, `${baseUrl}/`).toString()
+  return path.startsWith('/') ? path : `/${path}`
 }
 
 export function apiUrl(path) {
-  return buildUrl(API_BASE_URL, path, 'VITE_API_BASE_URL')
+  if (!API_BASE_URL) {
+    throw new Error('VITE_API_BASE_URL is not configured.')
+  }
+  const normalizedPath = normalizePath(path)
+  if (normalizedPath === API_BASE_URL || normalizedPath.startsWith(`${API_BASE_URL}/`)) {
+    return normalizedPath
+  }
+  return `${API_BASE_URL}${normalizedPath}`
 }
 
 export function googleApiUrl(path) {
-  return buildUrl(GOOGLE_API_BASE_URL, path, 'VITE_GOOGLE_API_BASE_URL')
+  if (!GOOGLE_API_BASE_URL) {
+    throw new Error('VITE_GOOGLE_API_BASE_URL is not configured.')
+  }
+  return new URL(normalizePath(path), `${GOOGLE_API_BASE_URL}/`).toString()
 }
 
 function redirectToLogin() {
